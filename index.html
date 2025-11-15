@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiverWalk1 Map Link</title>
+<script>
+  // Put your coordinates here
+  const lat = 27.498387;
+  const lng = -82.56115;
+
+  const ua = navigator.userAgent.toLowerCase();
+
+  if (ua.includes("iphone") || ua.includes("ipad") || (ua.includes("macintosh") && "ontouchend" in document)) {
+    // iOS → Apple Maps
+    window.location = `maps://?daddr=${lat},${lng}&dirflg=d`;
+  } else if (ua.includes("android")) {
+    // Android → Google Maps
+    window.location = `https://maps.google.com/?daddr=${lat},${lng}&dirflg=d`;
+  } else {
+    // Desktop fallback → Google Maps web
+    window.location = `https://maps.google.com/?daddr=${lat},${lng}&dirflg=d`;
+  }
+</script>
+</head>
+<body>
+Redirecting…
+</body>
+</html>
